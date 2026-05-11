@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">LVSTshop — Game Items Shop</title>
+  <meta name="description" content="Buy premium in-game items, accounts, and services.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="nav-logo" id="nav-logo">
+          <!-- Logo rendered by JS from config -->
+        </div>
+        <div class="nav-right">
+          <div class="nav-status">
+            <span class="status-dot"></span>
+            <span>ONLINE</span>
+          </div>
+          <button class="nav-cart-btn" onclick="Cart.openDrawer()">
+            <span>⬡ CART</span>
+            <span class="cart-count" id="cart-count" style="display:none">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="container" style="position:relative;z-index:1">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>⚡ TRUSTED MARKETPLACE</span>
+      </div>
+      <h1 id="hero-title"><span class="hero-title-main"><!-- filled by JS --></span></h1>
+      <span class="hero-tagline" id="hero-sub"><!-- filled by JS --></span>
+      <div class="hero-stats" id="hero-stats"><!-- filled by JS --></div>
+      <div class="trust-badges" id="hero-trust"><!-- filled by JS --></div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORY TABS ─────────────────────────────────────── -->
+  <div id="category-tabs">
+    <div class="container">
+      <div class="tabs-inner" id="tabs-inner">
+        <!-- Tabs injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SHOP ─────────────────────────────────────────────── -->
+  <section id="shop">
+    <div class="container">
+      <div id="shop-sections">
+        <!-- Category sections injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────────── -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-logo" id="footer-logo"><!-- filled by JS --></div>
+      <p class="footer-text">FAST DELIVERY · SECURE CHECKOUT · 24/7 SUPPORT</p>
+      <p class="footer-disclaimer">
+        This is an independent marketplace. All products are virtual in-game items.
+        We are not affiliated with Roblox Corporation or any game developer.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── CART DRAWER ───────────────────────────────────────── -->
+  <div id="cart-overlay" onclick="Cart.closeDrawer()"></div>
+  <aside id="cart-drawer">
+    <div class="cart-header">
+      <h3>⬡ YOUR CART</h3>
+      <button class="cart-close-btn" onclick="Cart.closeDrawer()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <span class="cart-empty-icon">◈</span>
+        <p>CART IS EMPTY</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">TOTAL</span>
+        <span class="cart-total-amount" id="cart-total-amount">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn" disabled onclick="Payment.openCheckout()">
+        <span>CHECKOUT →</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MODAL ─────────────────────────────────────────────── -->
+  <div id="modal-overlay" onclick="if(event.target===this)Modal.close()">
+    <div id="modal-content"><!-- injected dynamically --></div>
+  </div>
+
+  <!-- ── TOAST ─────────────────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <!-- ── SCRIPTS ───────────────────────────────────────────── -->
+  <script src="config.js"></script>
+  <script src="cart.js"></script>
+  <script src="ui.js"></script>
+  <script src="payment.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cfg = SHOP_CONFIG;
+
+      document.title = cfg.siteName + ' — Game Items Shop';
+      document.getElementById('page-title').textContent = document.title;
+
+      document.getElementById('nav-logo').innerHTML =
+        `<div class="nav-logo-icon">${cfg.siteLogo}</div>
+         <div class="nav-logo-text">${cfg.siteName.slice(0,-5)}<span class="accent">${cfg.siteName.slice(-5)}</span></div>`;
+
+      document.getElementById('hero-title').innerHTML =
+        `<span class="hero-title-main">${cfg.siteName}</span>`;
+
+      document.getElementById('hero-sub').textContent = cfg.siteTagline;
+
+      document.getElementById('footer-logo').innerHTML =
+        `${cfg.siteLogo} <span>${cfg.siteName}</span>`;
+
+      renderShop();
+      renderStats();
+      Cart.load();
+    });
+  </script>
+
+</body>
+</html>
